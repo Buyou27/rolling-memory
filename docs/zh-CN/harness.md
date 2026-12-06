@@ -101,6 +101,8 @@ rolling-memory mcp --http --addr 127.0.0.1:9000 --path /mcp  # 需要换端口 /
 
 **排查**：技能未出现时，先确认两个技能根下都有 `SKILL.md`；再查豆包运行期日志 `~/Library/Application Support/Doubao/sdk_storage/log/saman_<日期>.log`，搜 `local_skill_paths`（客户端自报技能根）、`scan_local_skills`（扫描结果与 `item_count`）、`[MCP_SERVICE] get all tools … connector_count=`（MCP 装载实况）。地址式连接器未生效时先本地验证服务：`curl -s http://127.0.0.1:8765/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`。
 
+**检查**：切换“工作”模式，输入“调用名为 recall 的 MCP 工具”，若回复“我已经调用了 `recall`（`mcp__rolling_memory__recall`）”，即连接成功。
+
 **卸载**：`rolling-memory install doubao --uninstall`（只删本工具写入的技能文件，豆包侧账号副本需在 App 内移除）。
 
 ### 4.5 对话采集范围与手工导入
